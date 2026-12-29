@@ -2,7 +2,7 @@
 
 ## audiobuffer-to-wav 1.0.0
 
-Copyright © 2015 Jam3. [Source](https://github.com/Jam3/audiobuffer-to-wav) · [Published package](https://www.npmjs.com/package/audiobuffer-to-wav/v/1.0.0) · [MIT license](licenses/audiobuffer-to-wav.txt)
+Copyright © 2015 Jam3. [Source](https://github.com/Experience-Monks/audiobuffer-to-wav) · [Published package](https://www.npmjs.com/package/audiobuffer-to-wav/v/1.0.0) · [MIT license](licenses/audiobuffer-to-wav.txt)
 
 The RIFF header and PCM encoder in [src/audio.js](src/audio.js) adapt Jam3’s implementation. Wavecut accepts mono or stereo channel arrays, checks channel lengths and header limits, writes interleaved samples directly to the output buffer, and rounds signed PCM16 values with symmetric scaling and saturation. It omits the upstream float32 export option.
 

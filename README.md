@@ -30,7 +30,7 @@ Press **Play** on the built-in [synthetic surf](src/shore.js). The yellow handle
 
 Web Audio decodes the complete file in memory at 48 kHz. The [timeline](src/waveform.js) draws the source from at most 8,192 peak values per clip, so dragging a handle does not rescan the recording. The [player](src/app.js) and WAV exporter share a processed selection. Both apply the same gain and linear fades. Overlapping fades multiply. A warning appears when samples exceed full scale and have to be clipped.
 
-The [encoder](src/audio.js) adapts Jam3’s [audiobuffer-to-wav](https://github.com/Jam3/audiobuffer-to-wav) for direct PCM16 writes. It interleaves channels as it writes the WAV, saving a temporary stereo array. At five minutes and 48 kHz, that array would contain 28.8 million 32-bit floats, about 110 MiB. Wavecut preserves the channel count and writes a new WAV without the original file’s metadata.
+The [encoder](src/audio.js) adapts Jam3’s [audiobuffer-to-wav](https://github.com/Experience-Monks/audiobuffer-to-wav) for direct PCM16 writes. It interleaves channels as it writes the WAV, saving a temporary stereo array. At five minutes and 48 kHz, that array would contain 28.8 million 32-bit floats, about 110 MiB. Wavecut preserves the channel count and writes a new WAV without the original file’s metadata.
 
 ## Run locally
 
