@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f5fb">
+  <meta name="description" content="Trim a sound, add fades and export a WAV in your browser. Your audio stays on your device.">
+  <title>Wavecut · Audio trimmer</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 18V6q0-2 2-2h5l3 3h6q2 0 2 2v2M3 18l3-7h16l-3 8q-.4 1-2 1H5q-2 0-2-2Z"/></symbol>
+      <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+      <symbol id="i-keys" viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="3"/><path d="M6 9h.1m3.8 0h.1m3.8 0h.1m3.8 0h.1M6 12h.1m3.8 0h.1m3.8 0h.1m3.8 0h.1M8 15h8"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+      <symbol id="i-start" viewBox="0 0 24 24"><path d="M5 5v14m14-14L9 12l10 7Z" fill="currentColor"/></symbol>
+      <symbol id="i-loop" viewBox="0 0 24 24"><path d="m16 2 4 4-4 4M20 6H7a4 4 0 0 0-4 4v1m5 11-4-4 4-4m-4 4h13a4 4 0 0 0 4-4v-1"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.5 8.5 0 1 1 .5 6"/></symbol>
+      <symbol id="i-normalize" viewBox="0 0 24 24"><path d="M3 3h18M3 21h18M5 10v4m5-7v10m5-8v6m5-7v8"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v1"/></symbol>
+      <symbol id="i-in" viewBox="0 0 24 24"><path d="M3 19 20 5m0 7v7H3"/></symbol>
+      <symbol id="i-out" viewBox="0 0 24 24"><path d="m3 5 17 14H3v-7"/></symbol>
+      <symbol id="i-gain" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9Zm13 0q3 3 0 6m3-9q6 6 0 12"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    </defs>
+  </svg>
+  <header>
+    <div class="wrap row">
+      <h1><img src="./mark.svg" width="36" height="36" alt="">Wavecut</h1>
+      <button id="help" class="plain" aria-label="Help and shortcuts" title="Help and shortcuts"><svg aria-hidden="true"><use href="#i-keys"/></svg><span>Shortcuts</span></button>
+      <button id="open"><svg aria-hidden="true"><use href="#i-open"/></svg>Open audio</button>
+      <input type="file" id="file" accept="audio/*,.flac,.m4a,.wav,.ogg,.mp3,.aac,.aiff" hidden>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to edit audio in your browser.</noscript>
+    <section class="source row" aria-label="Audio file">
+      <div class="info">
+        <div class="name row">
+          <h2 id="name"></h2>
+          <span class="tag" id="sample">Example</span>
+        </div>
+        <p id="meta"></p>
+      </div>
+      <button id="export" class="primary"><svg aria-hidden="true"><use href="#i-export"/></svg>Export WAV</button>
+    </section>
+    <section class="editor" aria-label="Waveform editor">
+      <div class="stage">
+        <div id="timeline">
+          <canvas id="wave" aria-hidden="true"></canvas>
+          <div id="playhead" aria-hidden="true"></div>
+          <div id="left" class="handle" role="slider" tabindex="0" aria-label="Trim start"></div>
+          <div id="right" class="handle" role="slider" tabindex="0" aria-label="Trim end"></div>
+        </div>
+      </div>
+      <div class="transport row">
+        <div class="playback row">
+          <button id="restart" class="plain" aria-label="Back to start" title="Back to start"><svg aria-hidden="true"><use href="#i-start"/></svg></button>
+          <button id="play" class="primary" aria-label="Play selection" title="Play selection (Space)"><svg aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button id="loop" class="plain" aria-label="Loop selection" title="Loop selection" aria-pressed="false"><svg aria-hidden="true"><use href="#i-loop"/></svg></button>
+        </div>
+        <div class="counter" aria-label="Playhead position and source duration"><span id="position"></span><span class="total"> / <span id="duration"></span></span></div>
+        <div class="selection">Selected <strong id="selected"></strong></div>
+      </div>
+    </section>
+    <section class="controls" aria-label="Trim and effects">
+      <div class="trim">
+        <label for="start">Start</label>
+        <label for="end">End</label>
+        <input id="start" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="time-tip">
+        <input id="end" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="time-tip">
+        <span class="sr" id="time-tip">Enter seconds or minutes, a colon and seconds. Up to three decimal places.</span>
+      </div>
+      <div class="effect">
+        <label for="fadeIn"><svg aria-hidden="true"><use href="#i-in"/></svg>Fade in</label>
+        <span id="inValue"></span>
+        <input type="range" id="fadeIn" min="0" max="3" step="0.01" value="0">
+      </div>
+      <div class="effect">
+        <label for="fadeOut"><svg aria-hidden="true"><use href="#i-out"/></svg>Fade out</label>
+        <span id="outValue"></span>
+        <input type="range" id="fadeOut" min="0" max="3" step="0.01" value="0">
+      </div>
+      <div class="effect">
+        <label for="gain"><svg aria-hidden="true"><use href="#i-gain"/></svg>Gain</label>
+        <span id="gainValue"></span>
+        <input type="range" id="gain" min="-24" max="12" step="0.5" value="0">
+      </div>
+    </section>
+    <div class="secondary row">
+      <button id="reset" class="plain"><svg aria-hidden="true"><use href="#i-reset"/></svg>Reset edits</button>
+      <button id="normalize" class="plain" title="Adjust gain for a peak near −1 dBFS"><svg aria-hidden="true"><use href="#i-normalize"/></svg>Normalize</button>
+      <button id="example" class="plain" hidden>Load example</button>
+      <span id="status" role="status"></span>
+    </div>
+    <p id="notice" role="alert" hidden></p>
+  </main>
+  <footer class="wrap row">
+    <span><svg aria-hidden="true"><use href="#i-lock"/></svg>Your audio stays on this device.</span>
+    <a href="https://github.com/InsolenceDev/wavecut">Source code</a>
+  </footer>
+  <dialog aria-labelledby="help-heading">
+    <form method="dialog">
+      <div class="row"><h2 id="help-heading">Editing audio</h2><button class="plain" aria-label="Close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+      <p>Open a mono or stereo clip, or drop it anywhere here. Choose a file up to 64 MiB and 5 minutes. Format support depends on your browser.</p>
+      <p>Move the yellow handles to keep part of the sound. Click inside the cut to seek. Type seconds or a time like <strong>01:02.350</strong> for a precise cut.</p>
+      <dl>
+        <div><dt>Play or pause</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Seek one second</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Loop selection</dt><dd><kbd>L</kbd></dd></div>
+        <div><dt>Move a focused handle by 10 ms</dt><dd><kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Move it by 1 ms</dt><dd><kbd>Shift</kbd> + <kbd>←</kbd> <kbd>→</kbd></dd></div>
+      </dl>
+      <p>Normalize sets gain for a peak near −1 dBFS after fades, within the gain slider’s limits. Run it again if you change the cut or fades.</p>
+      <p>Export saves a 48 kHz, 16-bit PCM WAV. The waveform shows the source audio. Playback and export include your fades and gain.</p>
+    </form>
+  </dialog>
+  <div id="drop" hidden>Drop one audio file to open it</div>
+</body>
+</html>
