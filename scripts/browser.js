@@ -111,8 +111,9 @@ async function main() {
       waveform:document.querySelector('canvas').width
     }))
     console.log(width,layout)
-    if (width === 1360 && process.env.UPDATE_PREVIEW) {
-      await page.screenshot({ path: 'docs/preview.png', fullPage: true })
+    if ((width === 1360 || width === 390) && process.env.UPDATE_PREVIEW) {
+      const path = width === 390 ? 'docs/mobile.png' : 'docs/preview.png'
+      await page.screenshot({ path, fullPage: true })
     }
     if (width === 1360 || width === 390) {
       const checks = await new AxeBuilder({page}).analyze()

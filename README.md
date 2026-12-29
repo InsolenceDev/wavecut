@@ -2,7 +2,7 @@
 
 Trim a voice memo, loop a sound effect or fade the edges of a recording. Preview the cut and download a 48 kHz, 16-bit WAV. Audio stays in your browser.
 
-**[Open Wavecut](https://insolencedev.github.io/wavecut/)** · [Audio engine](src/audio.js) · [Browser test](scripts/browser.js)
+**[Open Wavecut](https://insolencedev.github.io/wavecut/)** · [Mobile preview](docs/mobile.png) · [Audio engine](src/audio.js) · [Browser test](scripts/browser.js)
 
 [![Wavecut showing a nine-second selection of the Shorebreak waveform, with yellow trim handles, playback controls, fades and gain](docs/preview.png)](https://insolencedev.github.io/wavecut/)
 
@@ -52,7 +52,7 @@ npm run test:browser
 
 The unit tests cover the selection math, peak normalization, WAV layout and all 65,536 signed PCM16 values. The browser test imports generated recordings, downloads the results and checks 48,000 processed samples against independently computed values. It also exercises playback, looping, invalid files, five viewport widths and automated accessibility checks.
 
-Set `BROWSER_CHANNEL` to `msedge` or `chrome` to use an installed browser instead of Playwright’s Chromium. Set `BASE_URL` to a deployed app URL ending in `/` to check that build. Set `UPDATE_PREVIEW=1` to regenerate the screenshot.
+Set `BROWSER_CHANNEL` to `msedge` or `chrome` to use an installed browser instead of Playwright’s Chromium. Set `BASE_URL` to a deployed app URL ending in `/` to check that build. Set `UPDATE_PREVIEW=1` to regenerate the desktop and mobile previews.
 
 ## Credits
 
